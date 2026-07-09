@@ -1,7 +1,10 @@
 /**
  * Register Page
  * Account creation form with name, email, password, confirm password
+ * Uses Supabase Auth for real user registration
  */
+
+import { supabase } from '../lib/supabase.js';
 
 /** SVG icons used in the form */
 const icons = {
@@ -162,7 +165,7 @@ export function initRegister(navigateTo) {
   });
 
   // Form submit
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     let valid = true;
@@ -176,14 +179,57 @@ export function initRegister(navigateTo) {
     )) valid = false;
 
     if (valid) {
-      // Save user data to localStorage (UI-only auth for now)
-      const userData = {
-        name: document.getElementById('reg-name').value.trim(),
-        email: document.getElementById('reg-email').value.trim(),
-        password: document.getElementById('reg-password').value,
-      };
-      localStorage.setItem('smartplanner_user', JSON.stringify(userData));
-      navigateTo('login');
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      // Show loading state
+      const btn = document.getElementById('btn-signup');
+      const originalText = btn.textContent;
+      btn.textContent = 'Creating account...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      try {
+        // Sign up with Supabase Auth
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { name }, // Store name in user metadata as backup
+          },
+        });
+
+        if (error) throw error;
+
+        // Insert into Account table with display name
+        if (data.user) {
+          const { error: profileError } = await supabase
+            .from('Account')
+            .insert({ id: data.user.id, user_name: name });
+
+          if (profileError) {
+            console.warn('Account insert failed:', profileError.message);
+          }
+        }
+
+        // Success — navigate to login
+        navigateTo('login');
+      } catch (err) {
+        // Show error on email field (most common: already registered)
+        const errorEl = document.getElementById('reg-email-error');
+        if (errorEl) {
+          document.getElementById('reg-email')?.classList.add('error');
+          errorEl.textContent = err.message || 'Registration failed. Please try again.';
+          errorEl.classList.add('visible');
+        }
+      } finally {
+        // Reset button
+        btn.textContent = originalText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
     }
   });
 }
+

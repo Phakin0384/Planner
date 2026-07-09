@@ -1,7 +1,10 @@
 /**
  * Login Page
  * Sign in form with email and password
+ * Uses Supabase Auth for real authentication
  */
+
+import { supabase } from '../lib/supabase.js';
 
 /** SVG icons reused from register */
 const icons = {
@@ -131,7 +134,7 @@ export function initLogin(navigateTo) {
   });
 
   // Form submit
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     let valid = true;
@@ -140,23 +143,41 @@ export function initLogin(navigateTo) {
     });
 
     if (valid) {
-      // Check against stored user (UI-only auth)
-      const stored = JSON.parse(localStorage.getItem('smartplanner_user') || '{}');
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
 
-      if (stored.email === email && stored.password === password) {
-        localStorage.setItem('smartplanner_logged_in', 'true');
-        // For now, show a success state — future pages will go here
-        alert(`Welcome back, ${stored.name}! 🎉\n\nThe dashboard is coming in the next step.`);
-      } else {
+      // Show loading state
+      const btn = document.getElementById('btn-login-submit');
+      const originalText = btn.textContent;
+      btn.textContent = 'Logging in...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      try {
+        // Sign in with Supabase Auth
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+
+        if (error) throw error;
+
+        // Get user name from metadata or profile
+        const userName = data.user?.user_metadata?.name || 'User';
+        alert(`Welcome back, ${userName}! 🎉\n\nThe dashboard is coming in the next step.`);
+      } catch (err) {
         // Show error on password field
         const errorEl = document.getElementById('login-password-error');
         if (errorEl) {
           document.getElementById('login-password')?.classList.add('error');
-          errorEl.textContent = 'Invalid email or password';
+          errorEl.textContent = err.message || 'Invalid email or password';
           errorEl.classList.add('visible');
         }
+      } finally {
+        // Reset button
+        btn.textContent = originalText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
       }
     }
   });

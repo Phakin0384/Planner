@@ -1,9 +1,11 @@
 /**
- * Smart Planner — Main Router
+ * Planner — Main Router
  * Hash-based routing between Welcome, Register, and Login pages
+ * Integrates with Supabase Auth for session management
  */
 
 import './index.css';
+import { supabase } from './lib/supabase.js';
 import { renderWelcome, initWelcome } from './pages/welcome.js';
 import { renderRegister, initRegister } from './pages/register.js';
 import { renderLogin, initLogin } from './pages/login.js';
@@ -67,5 +69,23 @@ window.addEventListener('hashchange', () => {
   renderPage(page);
 });
 
-// Initial render
-renderPage(getRouteFromHash());
+// Listen for auth state changes (login/logout)
+supabase.auth.onAuthStateChange((event, session) => {
+  console.log('Auth state changed:', event, session?.user?.email);
+});
+
+// Check for existing session on app load, then render
+async function init() {
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (session) {
+    // User is already logged in — for now, go to welcome (dashboard coming soon)
+    console.log('User already logged in:', session.user.email);
+    renderPage(getRouteFromHash());
+  } else {
+    renderPage(getRouteFromHash());
+  }
+}
+
+init();
+
