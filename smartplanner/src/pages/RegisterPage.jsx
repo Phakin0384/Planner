@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { AtIcon, LockIcon, GoogleIcon, AppleIcon } from '../components/icons';
+import { signInWithGoogle } from '../lib/googleAuth';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -238,6 +239,7 @@ export default function RegisterPage() {
           type="button"
           aria-label="Sign up with Google"
           id="social-google"
+          onClick={() => signInWithGoogle()}
         >
           <GoogleIcon />
         </button>
