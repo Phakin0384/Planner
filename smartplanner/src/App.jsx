@@ -9,7 +9,8 @@ import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
-import HomePage from './pages/HomePage';
+import CalendarPage from './pages/CalendarPage';
+import DayPage from './pages/DayPage';
 
 /** Requires a signed-in user; otherwise redirects to login */
 function ProtectedRoute({ children }) {
@@ -36,7 +37,8 @@ export default function App() {
             user isn't bounced to /home before setting a new password */}
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/home" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
+        <Route path="/home" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
+        <Route path="/day/:date" element={<ProtectedRoute><DayPage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AuthProvider>

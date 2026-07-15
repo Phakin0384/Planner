@@ -10,7 +10,7 @@
   --color-primary-dark: #1E2A1E;
   --color-accent: #4A6B4A;
   --color-bg-start: #FFFFFF;
-  --color-bg-end: #EDEDED;
+  --color-bg-end: #F4F6F2;
   --color-surface: #FFFFFF;
   --color-text-primary: #2D3B2D;
   --color-text-secondary: #6B7B6B;
@@ -19,9 +19,10 @@
   --color-border-focus: #2D3B2D;
   --color-link: #3A6B5C;
   --color-error: #C4403A;
-  --color-social-bg: #1A1A1A;
-  --color-header-bg: #1A1A1A;
-  --color-day-active: #4A5578;
+  --color-success: #3E7D5A;
+  --color-social-bg: #22301F;
+  --color-header-bg: #22301F;
+  --color-day-active: #4A6B4A;
 
   /* Typography */
   --font-serif: 'Playfair Display', 'Georgia', serif;
@@ -378,7 +379,7 @@ body {
 }
 
 .social-btn:hover {
-  background: #333;
+  background: var(--color-primary-light);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
@@ -621,6 +622,14 @@ body {
   margin-bottom: var(--space-xs);
 }
 
+.home-month-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
 .home-month {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -629,7 +638,25 @@ body {
   text-transform: uppercase;
   text-align: center;
   color: #fff;
-  margin-bottom: var(--space-sm);
+}
+
+.home-today-btn {
+  position: absolute;
+  right: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.home-today-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* Week strip */
@@ -653,14 +680,156 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: inherit;
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
 }
 
+/* Today gets a subtle ring; the selected day gets the filled highlight. */
 .week-day-num.today {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.week-day-num.selected {
   background: var(--color-day-active);
   color: #fff;
   font-weight: 600;
+  box-shadow: none;
+}
+
+/* Day page: full-date title */
+.day-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #fff;
+}
+
+/* Calendar month view */
+.cal-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.cal-month-label {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.cal-today-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* Override the absolute positioning used on the day page */
+.cal-today-row .home-today-btn {
+  position: static;
+}
+
+.cal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-md) 110px;
+}
+
+.cal-weekday-row,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-weekday-row {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Fill the remaining height: 6 week-rows share the space evenly */
+.cal-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.cal-cell:hover {
+  background: var(--color-bg-end);
+}
+
+.cal-cell-num {
+  font-size: 0.9rem;
+}
+
+.cal-cell.outside .cal-cell-num {
+  color: var(--color-text-muted);
+  opacity: 0.5;
+}
+
+.cal-cell.today .cal-cell-num {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-circle);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-circle);
+  background: var(--color-text-muted);
+}
+
+.cal-dot.done {
+  background: var(--color-success);
+}
+
+.cal-dot.failed {
+  background: var(--color-error);
+}
+
+.cal-dot.pending {
+  background: var(--color-text-muted);
 }
 
 /* Goal cards */
@@ -712,14 +881,14 @@ body {
 .goal-card-title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1A1A1A;
+  color: var(--color-primary-dark);
 }
 
 .goal-card-chevron {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: #1A1A1A;
+  color: var(--color-primary-dark);
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
@@ -750,7 +919,39 @@ body {
   padding-bottom: 14px;
 }
 
+/* Swipeable task: colored action layers sit behind the sliding row */
+.task-swipe {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.task-swipe-action {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  color: #fff;
+}
+
+.task-swipe-action svg {
+  width: 22px;
+  height: 22px;
+}
+
+.task-swipe-action.done {
+  background: var(--color-success);
+  justify-content: flex-start;
+}
+
+.task-swipe-action.failed {
+  background: var(--color-error);
+  justify-content: flex-end;
+}
+
 .task-row {
+  position: relative;
   background: var(--color-header-bg);
   color: #fff;
   border-radius: var(--radius-sm);
@@ -759,12 +960,54 @@ body {
   align-items: center;
   gap: 10px;
   font-size: 0.85rem;
+  /* Let vertical scrolling through, capture horizontal drags */
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.task-row.dragging {
+  cursor: grabbing;
+}
+
+.task-row:not(.dragging) {
+  transition: transform 0.25s ease;
 }
 
 .task-row-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+.task-row-title {
+  flex: 1;
+}
+
+.task-row.done {
+  box-shadow: inset 3px 0 0 var(--color-success);
+}
+
+.task-row.failed {
+  opacity: 0.55;
+}
+
+.task-row.failed .task-row-title {
+  text-decoration: line-through;
+}
+
+.task-row-status {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.task-row-status.done {
+  color: #7BC49B;
+}
+
+.task-row-status.failed {
+  color: #E8827C;
 }
 
 /* Bottom navigation */
@@ -829,7 +1072,7 @@ body {
   border-radius: var(--radius-circle);
   background: #fff;
   border: none;
-  color: #1A1A1A;
+  color: var(--color-primary-dark);
   cursor: pointer;
   display: flex;
   align-items: center;

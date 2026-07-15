@@ -3,9 +3,10 @@
  * Shows goal metadata + title; expands to reveal its task rows.
  */
 import { useState } from 'react';
-import { ChevronDownIcon, CalendarIcon } from './icons';
+import { ChevronDownIcon } from './icons';
+import TaskRow from './TaskRow';
 
-export default function GoalCard({ goal }) {
+export default function GoalCard({ goal, onTaskStatus }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -28,10 +29,7 @@ export default function GoalCard({ goal }) {
       <div className="goal-card-tasks">
         <div className="goal-card-tasks-inner">
           {goal.tasks.map((task) => (
-            <div className="task-row" key={task.id}>
-              <CalendarIcon className="task-row-icon" />
-              <span>{task.title}</span>
-            </div>
+            <TaskRow key={task.id} task={task} onStatusChange={onTaskStatus} />
           ))}
         </div>
       </div>
