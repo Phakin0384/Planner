@@ -71,16 +71,14 @@ export default function LoginPage() {
 
     try {
       // Sign in with Supabase Auth
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
 
       if (error) throw error;
 
-      // Get user name from metadata or profile
-      const userName = data.user?.user_metadata?.name || 'User';
-      alert(`Welcome back, ${userName}! 🎉\n\nThe dashboard is coming in the next step.`);
+      navigate('/home');
     } catch (err) {
       // Show error on password field
       setErrors((prev) => ({

@@ -20,6 +20,8 @@
   --color-link: #3A6B5C;
   --color-error: #C4403A;
   --color-social-bg: #1A1A1A;
+  --color-header-bg: #1A1A1A;
+  --color-day-active: #4A5578;
 
   /* Typography */
   --font-serif: 'Playfair Display', 'Georgia', serif;
@@ -545,6 +547,289 @@ body {
 .stagger-children > *:nth-child(6) { animation-delay: 380ms; }
 .stagger-children > *:nth-child(7) { animation-delay: 440ms; }
 .stagger-children > *:nth-child(8) { animation-delay: 500ms; }
+
+/* ---------- Home Page ---------- */
+.page.home-page {
+  padding: 0;
+  background: var(--color-bg-end);
+}
+
+/* Dark header — safe-area inset moves inside so the dark
+   surface extends behind the iOS status bar */
+.home-header {
+  flex-shrink: 0;
+  background: var(--color-header-bg);
+  color: #fff;
+  border-radius: 0 0 28px 28px;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--space-md)) var(--space-lg)
+    var(--space-md);
+}
+
+.home-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.home-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-circle);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.home-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: var(--space-xs);
+}
+
+.home-month {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin-bottom: var(--space-sm);
+}
+
+/* Week strip */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 8px;
+  justify-items: center;
+}
+
+.week-day-letter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.week-day-num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.week-day-num.today {
+  background: var(--color-day-active);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Goal cards */
+.home-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-md) 120px;
+}
+
+.goal-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+}
+
+.goal-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.goal-card-meta {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.goal-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.goal-card-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #1A1A1A;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.goal-card.expanded .goal-card-chevron {
+  transform: rotate(180deg);
+}
+
+/* Accordion: grid-rows 0fr -> 1fr height animation */
+.goal-card-tasks {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-normal) var(--ease-out);
+}
+
+.goal-card.expanded .goal-card-tasks {
+  grid-template-rows: 1fr;
+}
+
+.goal-card-tasks-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.goal-card.expanded .goal-card-tasks-inner {
+  padding-bottom: 14px;
+}
+
+.task-row {
+  background: var(--color-header-bg);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.task-row-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Bottom navigation */
+.bottom-nav-wrap {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-lg);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bottom-nav {
+  pointer-events: auto;
+  background: #fff;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.bottom-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.bottom-nav-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-nav-btn.active {
+  background: var(--color-header-bg);
+  color: #fff;
+  border-radius: var(--radius-circle);
+}
+
+.bottom-nav-fab {
+  pointer-events: auto;
+  position: absolute;
+  right: var(--space-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-circle);
+  background: #fff;
+  border: none;
+  color: #1A1A1A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.bottom-nav-fab svg {
+  width: 24px;
+  height: 24px;
+}
 
 /* ---------- Responsive Tweaks ---------- */
 @media (max-width: 380px) {
