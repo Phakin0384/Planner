@@ -11,9 +11,11 @@
     "open:android": "npx cap open android"
   },
   "dependencies": {
+    "@capacitor-community/apple-sign-in": "^7.1.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/browser": "^7.0.0",
     "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.6.8",
     "@supabase/supabase-js": "^2.110.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

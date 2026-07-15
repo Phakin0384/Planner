@@ -5,8 +5,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { AtIcon, LockIcon, GoogleIcon, AppleIcon } from '../components/icons';
+import { AtIcon, LockIcon, GoogleIcon } from '../components/icons';
 import { signInWithGoogle } from '../lib/googleAuth';
+// Apple sign-in is implemented in ../lib/appleAuth but hidden from the UI
+// until we're ready to pay for an Apple Developer account.
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -182,14 +184,6 @@ export default function LoginPage() {
           onClick={() => signInWithGoogle()}
         >
           <GoogleIcon />
-        </button>
-        <button
-          className="social-btn"
-          type="button"
-          aria-label="Log in with Apple"
-          id="social-apple-login"
-        >
-          <AppleIcon />
         </button>
       </div>
 
