@@ -1,0 +1,8 @@
+{
+  "appId": "com.smartplanner.app",
+  "appName": "Smart Planner",
+  "webDir": "dist",
+  "server": {
+    "allowNavigation": ["esojxuvvsnvuvyzupqdf.supabase.co"]
+  }
+}
