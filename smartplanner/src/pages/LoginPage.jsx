@@ -153,7 +153,15 @@ export default function LoginPage() {
 
         {/* Forgot password link */}
         <div style={{ textAlign: 'right', marginBottom: 'var(--space-sm)' }}>
-          <a className="text-link" href="#" style={{ fontSize: '0.82rem' }}>
+          <a
+            className="text-link"
+            href="#"
+            style={{ fontSize: '0.82rem' }}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/forgot-password');
+            }}
+          >
             Forgot password?
           </a>
         </div>
