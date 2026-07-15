@@ -3,11 +3,12 @@
  * Dark header with quote, month title, and current-week strip;
  * expandable goal cards below; floating bottom navigation.
  */
+import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { supabase } from '../lib/supabase';
 import { MenuIcon } from '../components/icons';
 import GoalCard from '../components/GoalCard';
 import BottomNav from '../components/BottomNav';
-import { mockGoals } from '../data/mockGoals';
 
 const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -40,6 +41,41 @@ function Avatar({ user }) {
 
 export default function HomePage() {
   const { user } = useAuth();
+  const [goals, setGoals] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadGoals() {
+      setLoading(true);
+      setError(null);
+
+      // RLS scopes this to the current user automatically.
+      // Nested tasks(*) mirrors the mockGoals shape GoalCard expects.
+      const { data, error } = await supabase
+        .from('goals')
+        .select('*, tasks(*)')
+        .order('created_at', { ascending: true })
+        .order('position', { referencedTable: 'tasks', ascending: true });
+
+      if (cancelled) return;
+
+      if (error) {
+        setError(error.message);
+        setGoals([]);
+      } else {
+        setGoals(data ?? []);
+      }
+      setLoading(false);
+    }
+
+    loadGoals();
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id]);
 
   const today = new Date();
   const week = currentWeek();
@@ -80,9 +116,23 @@ export default function HomePage() {
 
       {/* Goal cards */}
       <main className="home-body stagger-children">
-        {mockGoals.map((goal) => (
-          <GoalCard key={goal.id} goal={goal} />
-        ))}
+        {loading && <p className="home-status">Loading your goals…</p>}
+
+        {!loading && error && (
+          <p className="home-status home-status-error">
+            Couldn&rsquo;t load goals: {error}
+          </p>
+        )}
+
+        {!loading && !error && goals.length === 0 && (
+          <p className="home-status">
+            No goals yet. Create one to get started!
+          </p>
+        )}
+
+        {!loading &&
+          !error &&
+          goals.map((goal) => <GoalCard key={goal.id} goal={goal} />)}
       </main>
 
       <BottomNav />

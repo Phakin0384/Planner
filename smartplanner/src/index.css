@@ -672,6 +672,17 @@ body {
   padding: var(--space-md) var(--space-md) 120px;
 }
 
+.home-status {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: var(--space-lg) var(--space-md);
+  font-size: 0.95rem;
+}
+
+.home-status-error {
+  color: var(--color-error);
+}
+
 .goal-card {
   background: var(--color-surface);
   border-radius: var(--radius-md);
