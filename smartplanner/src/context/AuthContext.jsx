@@ -78,7 +78,11 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  const value = { session, user, loading };
+  async function signOut() {
+    await supabase.auth.signOut();
+  }
+
+  const value = { session, user, loading, signOut };
 
   return (
     <AuthContext.Provider value={value}>

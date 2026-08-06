@@ -17,19 +17,21 @@ import { ymd, parseYmd, weekOf, taskOccursOn } from '../lib/schedule';
 const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-function Avatar({ user }) {
+function Avatar({ user, onClick }) {
   const avatarUrl = user?.user_metadata?.avatar_url;
-  if (avatarUrl) {
-    return (
-      <div className="home-avatar">
-        <img src={avatarUrl} alt="Your avatar" />
-      </div>
-    );
-  }
   const initial = (user?.user_metadata?.name || user?.email || 'U')
     .charAt(0)
     .toUpperCase();
-  return <div className="home-avatar">{initial}</div>;
+  return (
+    <button
+      className="home-avatar"
+      type="button"
+      aria-label="Settings"
+      onClick={onClick}
+    >
+      {avatarUrl ? <img src={avatarUrl} alt="Your avatar" /> : initial}
+    </button>
+  );
 }
 
 export default function DayPage() {
@@ -162,7 +164,7 @@ export default function DayPage() {
           >
             <ChevronLeftIcon />
           </button>
-          <Avatar user={user} />
+          <Avatar user={user} onClick={() => navigate('/settings')} />
         </div>
 
         <div className="home-month-row">

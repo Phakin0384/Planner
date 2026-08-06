@@ -4,6 +4,7 @@
  */
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import WelcomePage from './pages/WelcomePage';
 import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
@@ -11,6 +12,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import CalendarPage from './pages/CalendarPage';
 import DayPage from './pages/DayPage';
+import SettingsPage from './pages/SettingsPage';
 
 /** Requires a signed-in user; otherwise redirects to login */
 function ProtectedRoute({ children }) {
@@ -28,19 +30,22 @@ function GuestRoute({ children }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Routes>
-        <Route path="/" element={<GuestRoute><WelcomePage /></GuestRoute>} />
-        <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
-        <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
-        {/* Recovery links create a session — these must stay unguarded so the
-            user isn't bounced to /home before setting a new password */}
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/home" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
-        <Route path="/day/:date" element={<ProtectedRoute><DayPage /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<GuestRoute><WelcomePage /></GuestRoute>} />
+          <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
+          <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
+          {/* Recovery links create a session — these must stay unguarded so the
+              user isn't bounced to /home before setting a new password */}
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/home" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
+          <Route path="/day/:date" element={<ProtectedRoute><DayPage /></ProtectedRoute>} />
+          <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

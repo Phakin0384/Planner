@@ -6,9 +6,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { supabase } from '../lib/supabase';
 import {
-  MenuIcon,
+  SunIcon,
+  MoonIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '../components/icons';
@@ -17,23 +19,26 @@ import { ymd, taskOccursOn, monthGrid, addMonths } from '../lib/schedule';
 
 const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-function Avatar({ user }) {
+function Avatar({ user, onClick }) {
   const avatarUrl = user?.user_metadata?.avatar_url;
-  if (avatarUrl) {
-    return (
-      <div className="home-avatar">
-        <img src={avatarUrl} alt="Your avatar" />
-      </div>
-    );
-  }
   const initial = (user?.user_metadata?.name || user?.email || 'U')
     .charAt(0)
     .toUpperCase();
-  return <div className="home-avatar">{initial}</div>;
+  return (
+    <button
+      className="home-avatar"
+      type="button"
+      aria-label="Settings"
+      onClick={onClick}
+    >
+      {avatarUrl ? <img src={avatarUrl} alt="Your avatar" /> : initial}
+    </button>
+  );
 }
 
 export default function CalendarPage() {
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [viewMonth, setViewMonth] = useState(
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1)
@@ -111,10 +116,15 @@ export default function CalendarPage() {
     <div className="page active page-enter home-page" id="page-calendar">
       <header className="home-header">
         <div className="home-header-top">
-          <button className="icon-btn" type="button" aria-label="Menu">
-            <MenuIcon />
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <Avatar user={user} />
+          <Avatar user={user} onClick={() => navigate('/settings')} />
         </div>
 
         <div className="cal-month-nav">

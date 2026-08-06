@@ -57,6 +57,38 @@
   --duration-slow: 500ms;
 }
 
+/* ---------- Dark Theme ---------- */
+:root[data-theme='dark'] {
+  --color-primary: #6FA06F;
+  --color-primary-light: #7FB47D;
+  --color-primary-dark: #BFDABB;
+  --color-accent: #5C8A5C;
+  --color-bg-start: #16221B;
+  --color-bg-end: #0E1712;
+  --color-surface: #1C2B22;
+  --color-text-primary: #E7EDE7;
+  --color-text-secondary: #A9B8A9;
+  --color-text-muted: #71816F;
+  --color-border: #30402F;
+  --color-border-focus: #6FA06F;
+  --color-link: #6BB39A;
+  --color-error: #E0574F;
+  --color-success: #4C9A6E;
+  --color-social-bg: #253524;
+  --color-header-bg: #253524;
+  --color-day-active: #5C8A5C;
+}
+
+body,
+#app,
+.home-header,
+.goal-card,
+.bottom-nav,
+.bottom-nav-fab {
+  transition: background-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+}
+
 /* ---------- Reset & Base ---------- */
 *,
 *::before,
@@ -597,6 +629,9 @@ body {
   border-radius: var(--radius-circle);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.15);
+  border: none;
+  padding: 0;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1027,7 +1062,7 @@ body {
 
 .bottom-nav {
   pointer-events: auto;
-  background: #fff;
+  background: var(--color-surface);
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
@@ -1070,7 +1105,7 @@ body {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-circle);
-  background: #fff;
+  background: var(--color-surface);
   border: none;
   color: var(--color-primary-dark);
   cursor: pointer;
@@ -1083,6 +1118,156 @@ body {
 .bottom-nav-fab svg {
   width: 24px;
   height: 24px;
+}
+
+/* ---------- Settings Page ---------- */
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-lg) 120px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.settings-avatar-lg {
+  width: 60px;
+  height: 60px;
+  font-size: 1.4rem;
+  background: var(--color-header-bg);
+  color: #fff;
+  cursor: default;
+}
+
+.settings-profile-info {
+  min-width: 0;
+}
+
+.settings-profile-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+}
+
+.settings-profile-email {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-section-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+  padding-left: 4px;
+}
+
+.settings-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 16px 18px;
+}
+
+.settings-row:not(:first-child) {
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-badge-soon {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  background: var(--color-bg-end);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.settings-row-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.settings-row-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.settings-row-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.settings-row-btn.danger .settings-row-label {
+  color: var(--color-error);
+}
+
+.theme-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 64px;
+  height: 34px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-end);
+  border: 1.5px solid var(--color-border);
+  cursor: pointer;
+}
+
+.theme-switch-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+  position: relative;
+  z-index: 1;
+}
+
+.theme-switch-option svg {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-switch-option.active {
+  background: var(--color-header-bg);
+  color: #fff;
 }
 
 /* ---------- Responsive Tweaks ---------- */

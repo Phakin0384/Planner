@@ -247,6 +247,135 @@ export function CheckIcon({ className }) {
   );
 }
 
+export function SunIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="4.5" />
+      <line x1="12" y1="2.5" x2="12" y2="5" />
+      <line x1="12" y1="19" x2="12" y2="21.5" />
+      <line x1="4.5" y1="4.5" x2="6.2" y2="6.2" />
+      <line x1="17.8" y1="17.8" x2="19.5" y2="19.5" />
+      <line x1="2.5" y1="12" x2="5" y2="12" />
+      <line x1="19" y1="12" x2="21.5" y2="12" />
+      <line x1="4.5" y1="19.5" x2="6.2" y2="17.8" />
+      <line x1="17.8" y1="6.2" x2="19.5" y2="4.5" />
+    </svg>
+  );
+}
+
+export function MoonIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+    </svg>
+  );
+}
+
+export function BellIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5z" />
+      <path d="M10 20a2 2 0 0 0 4 0" />
+    </svg>
+  );
+}
+
+export function UserIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M4.5 20c0-3.9 3.4-7 7.5-7s7.5 3.1 7.5 7" />
+    </svg>
+  );
+}
+
+export function ShieldIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 3.5l7 2.7v5.3c0 4.5-3 7.9-7 9-4-1.1-7-4.5-7-9V6.2l7-2.7z" />
+      <polyline points="9,12 11,14 15,9.5" />
+    </svg>
+  );
+}
+
+export function AccessibilityIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="5" r="1.8" />
+      <path d="M4.5 8.5c2.4.9 5 1.4 7.5 1.4s5.1-.5 7.5-1.4" />
+      <line x1="12" y1="9.9" x2="12" y2="21" />
+      <line x1="8" y1="21" x2="8" y2="15.5" />
+      <line x1="16" y1="21" x2="16" y2="15.5" />
+    </svg>
+  );
+}
+
+export function LogOutIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9" />
+      <polyline points="15,8 20,12 15,16" />
+      <line x1="20" y1="12" x2="9" y2="12" />
+    </svg>
+  );
+}
+
 export function CrossIcon({ className }) {
   return (
     <svg
